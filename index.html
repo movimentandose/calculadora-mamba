@@ -25,7 +25,7 @@ h2{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:8px 0}.intro{fon
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 13px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}
 label{font-size:12px;font-weight:800}.inputbox{position:relative}.prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;color:#887e93;font-weight:800}
 input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--ink);font:700 15px inherit;background:#fcfbfe;outline:none}
-input.money{padding-left:43px}input:focus{border-color:#59348e;box-shadow:0 0 0 3px #59348e18}
+input.money{padding-left:43px}input:focus{border-color:#59348e;box-shadow:0 0 0 3px #59348e18}input[readonly]{background:#f1eef5;color:#5f566b;cursor:not-allowed}
 .hint{font-size:10px;color:#948b9c}.btn{width:100%;margin-top:24px;border:0;border-radius:11px;padding:16px;background:var(--y);color:#241344;font-weight:950;cursor:pointer}.btn:hover{filter:brightness(1.04)}
 .error{font-size:11px;color:#c64c58;min-height:16px;margin-top:6px}
 .result .label{font-size:10px;color:#d2c5e4;letter-spacing:.15em;font-weight:900;text-transform:uppercase}
@@ -39,8 +39,6 @@ input.money{padding-left:43px}input:focus{border-color:#59348e;box-shadow:0 0 0 
 footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-size:10px}footer strong{color:white;letter-spacing:.15em}
 @media(max-width:740px){.topnote{display:none}.hero{padding-top:55px;padding-bottom:90px}.panel{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.how{padding-top:43px}}
 @media(max-width:420px){.fields{grid-template-columns:1fr}.full{grid-column:auto}.stats{gap:9px}.stat{padding:11px}.stat strong{font-size:15px}}
-
-/* Calendário comercial e sazonalidade */
 .season{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 12px 35px #1a0a350d}
 .season-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .season-head p{font-size:13px;color:var(--muted);margin:7px 0 0;max-width:650px}
@@ -67,8 +65,8 @@ footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-siz
 <div class="form"><div class="kicker">Faça sua simulação</div><h2>Calcule sua projeção mensal</h2><p class="intro">Preencha os dados da sua loja até o dia de hoje.</p>
 <div class="fields">
 <div class="field full"><label for="revenue">Faturamento acumulado até hoje</label><div class="inputbox"><span class="prefix">R$</span><input class="money" id="revenue" type="text" inputmode="numeric" autocomplete="off" value="3.406,00"></div><span class="hint">Faturamento registrado neste mês até agora.</span></div>
-<div class="field"><label for="elapsed">Dias já decorridos</label><input id="elapsed" type="number" min="1" max="31" value="8"></div>
-<div class="field"><label for="monthDays">Total de dias do mês</label><input id="monthDays" type="number" min="28" max="31" value="30"></div>
+<div class="field"><label for="elapsed">Dias já decorridos</label><input id="elapsed" type="number" min="1" max="31" value="16" readonly aria-readonly="true"><span class="hint" id="currentDateHint">Atualizado automaticamente pela data de hoje.</span></div>
+<div class="field"><label for="monthDays">Total de dias do mês</label><input id="monthDays" type="number" min="28" max="31" value="31" readonly aria-readonly="true"><span class="hint" id="monthHint">Quantidade de dias do mês atual.</span></div>
 <div class="field full"><label for="goal">Meta de faturamento mensal</label><div class="inputbox"><span class="prefix">R$</span><input class="money" id="goal" type="text" inputmode="numeric" autocomplete="off" value="30.000,00"></div></div>
 </div><div class="error" id="error" role="alert"></div><button class="btn" id="calculate">CALCULAR MINHA PROJEÇÃO ↗</button>
 </div>
@@ -77,28 +75,25 @@ footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-siz
 <div class="progress"><div class="progresshead"><span>Progresso projetado da meta</span><strong id="progressText">42,6%</strong></div><div class="track"><div class="fill" id="fill"></div></div><div class="note" id="note">A projeção representa 42,6% da sua meta mensal.</div></div>
 </div>
 </section>
-
 <section class="season" id="sazonalidade">
- <div class="season-head">
-  <div><div class="kicker">Planejamento comercial</div><h2>Calendário de sazonalidade</h2>
-  <p>Encontre datas comerciais e oportunidades para preparar campanhas, estoque e metas da sua loja.</p></div>
-  <div class="season-year">CALENDÁRIO 2027</div>
- </div>
- <div class="season-controls">
-  <label for="seasonMonth">Visualizar oportunidades de:</label>
-  <select id="seasonMonth" aria-label="Filtrar oportunidades por mês">
-   <option value="all">Todo o ano</option>
-   <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
-   <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
-   <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
-   <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
-  </select>
- </div>
- <div class="events" id="seasonEvents" aria-live="polite"></div>
- <div class="season-tip"><strong>Dica Mamba:</strong> planeje campanhas com 30 a 60 dias de antecedência. Considere o prazo de reposição, produção, preparação dos anúncios e logística antes de definir a data de início.</div>
- <p class="season-note">Calendário de oportunidades comerciais sugeridas. Datas e campanhas promocionais dos marketplaces podem ser alteradas; confirme as condições no Seller Center antes de anunciar ofertas.</p>
+<div class="season-head">
+<div><div class="kicker">Planejamento comercial</div><h2>Calendário de sazonalidade</h2><p>Encontre datas comerciais e oportunidades para preparar campanhas, estoque e metas da sua loja.</p></div>
+<div class="season-year">CALENDÁRIO 2027</div>
+</div>
+<div class="season-controls">
+<label for="seasonMonth">Visualizar oportunidades de:</label>
+<select id="seasonMonth" aria-label="Filtrar oportunidades por mês">
+<option value="all">Todo o ano</option>
+<option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+<option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+<option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
+<option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+</select>
+</div>
+<div class="events" id="seasonEvents" aria-live="polite"></div>
+<div class="season-tip"><strong>Dica Mamba:</strong> planeje campanhas com 30 a 60 dias de antecedência. Considere o prazo de reposição, produção, preparação dos anúncios e logística antes de definir a data de início.</div>
+<p class="season-note">Calendário de oportunidades comerciais sugeridas. Datas e campanhas promocionais dos marketplaces podem ser alteradas; confirme as condições no Seller Center antes de anunciar ofertas.</p>
 </section>
-
 <section class="how"><div class="center"><div class="kicker">Como funciona</div><h2>Uma conta simples. Uma visão mais clara.</h2><p>A calculadora transforma o faturamento acumulado em uma estimativa para o mês inteiro.</p></div>
 <div class="steps"><article class="step"><div class="num">01</div><h3>Informe o faturamento</h3><p>Digite quanto sua loja já vendeu no mês até a data da consulta.</p></article><article class="step"><div class="num">02</div><h3>Informe os dias</h3><p>Indique quantos dias já passaram e quantos dias tem o mês.</p></article><article class="step"><div class="num">03</div><h3>Veja sua projeção</h3><p>Confira a média diária, a estimativa de fechamento e a distância até sua meta.</p></article></div>
 <div class="disclaimer"><strong>Importante:</strong> esta é uma projeção linear, baseada na média diária do período informado. Ela considera que o ritmo de vendas permanecerá constante até o fim do mês; não é garantia de faturamento e não considera sazonalidade, campanhas, cancelamentos ou mudanças na operação.</div>
@@ -123,7 +118,22 @@ function formatMoneyInput(input){
  input.addEventListener('input',()=>formatMoneyInput(input));
  input.addEventListener('blur',()=>{if(!input.value)input.value='0,00';});
 });
+
+function updateCurrentMonth(){
+ // Usa a data local do dispositivo: o dia atual conta como dia decorrido.
+ const today=new Date();
+ const elapsedDays=today.getDate();
+ const daysInMonth=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
+ el('elapsed').value=elapsedDays;
+ el('monthDays').value=daysInMonth;
+ const monthName=new Intl.DateTimeFormat('pt-BR',{month:'long'}).format(today);
+ const year=today.getFullYear();
+ el('currentDateHint').textContent='Dia '+elapsedDays+' de '+monthName+' de '+year+' (automático).';
+ el('monthHint').textContent=daysInMonth+' dias em '+monthName+' de '+year+' (automático).';
+}
+
 function calc(){
+ updateCurrentMonth();
  const v=parseBRL(el('revenue').value);
  const d=Number(el('elapsed').value);
  const t=Number(el('monthDays').value);
@@ -186,7 +196,8 @@ document.getElementById('seasonMonth').addEventListener('change',renderSeason);
 renderSeason();
 
 el('calculate').addEventListener('click',calc);
-['revenue','elapsed','monthDays','goal'].forEach(id=>el(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc()}));
+['revenue','goal'].forEach(id=>el(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc()}));
+updateCurrentMonth();
 calc();
 </script>
 </body>
