@@ -1,43 +1,94 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211044">
 <meta name="description" content="Calculadora gratuita de projeção de faturamento Shopee.">
 <title>Calculadora Shopee | Mamba Digital</title>
 <style>
 :root{--p:#211044;--p2:#3b1c70;--y:#ffd52f;--ink:#241b30;--muted:#786f82;--bg:#f7f5fb;--line:#e9e3f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:var(--p);color:#fff;padding:17px max(22px,6vw);display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:950;letter-spacing:.12em}.brand small{display:block;font-size:9px;letter-spacing:.3em;color:#d8cce9}
+.brand{font-weight:950;letter-spacing:.12em}
+.brand small{display:block;font-size:9px;letter-spacing:.3em;color:#d8cce9}
 .topnote{font-size:11px;color:#d8cce9;letter-spacing:.12em}
 .hero{background:radial-gradient(circle at 90% 10%,#5a3690 0,transparent 28%),linear-gradient(125deg,var(--p),#351765);color:white;padding:72px max(22px,6vw) 112px}
-.wrap{max-width:1100px;margin:auto}.eyebrow{color:var(--y);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{color:var(--y);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
 h1{font-size:clamp(36px,5.5vw,64px);line-height:1.03;letter-spacing:-.045em;max-width:780px;margin:18px 0}
-h1 span{color:var(--y)}.hero p{max-width:610px;color:#e0d8eb;font-size:17px;margin:0}
-.points{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;font-size:12px;font-weight:700}.points span:before{content:"✓";color:var(--y);margin-right:8px}
+h1 span{color:var(--y)}
+.hero p{max-width:610px;color:#e0d8eb;font-size:17px;margin:0}
+.points{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;font-size:12px;font-weight:700}
+.points span:before{content:"✓";color:var(--y);margin-right:8px}
 main{max-width:1100px;margin:-58px auto 0;padding:0 18px 65px;position:relative}
 .panel{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:23px;overflow:hidden;box-shadow:0 22px 65px #1a0a351f}
-.form{padding:clamp(24px,4vw,43px)}.result{padding:clamp(24px,4vw,43px);background:linear-gradient(145deg,#32175e,#1c0c39);color:white}
+.form{padding:clamp(24px,4vw,43px)}
+.result{padding:clamp(24px,4vw,43px);background:linear-gradient(145deg,#32175e,#1c0c39);color:white}
 .kicker{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#59348e}
-h2{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:8px 0}.intro{font-size:13px;color:var(--muted);margin:0 0 25px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 13px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}
-label{font-size:12px;font-weight:800}.inputbox{position:relative}.prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;color:#887e93;font-weight:800}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:8px 0}
+.intro{font-size:13px;color:var(--muted);margin:0 0 25px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 13px}
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label{font-size:12px;font-weight:800}
+.inputbox{position:relative}
+.prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;color:#887e93;font-weight:800}
 input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--ink);font:700 15px inherit;background:#fcfbfe;outline:none}
-input.money{padding-left:43px}input:focus{border-color:#59348e;box-shadow:0 0 0 3px #59348e18}
-.hint{font-size:10px;color:#948b9c}.btn{width:100%;margin-top:24px;border:0;border-radius:11px;padding:16px;background:var(--y);color:#241344;font-weight:950;cursor:pointer}.btn:hover{filter:brightness(1.04)}
+input.money{padding-left:43px}
+input:focus{border-color:#59348e;box-shadow:0 0 0 3px #59348e18}
+.hint{font-size:10px;color:#948b9c}
+.btn{width:100%;margin-top:24px;border:0;border-radius:11px;padding:16px;background:var(--y);color:#241344;font-weight:950;cursor:pointer}
+.btn:hover{filter:brightness(1.04)}
 .error{font-size:11px;color:#c64c58;min-height:16px;margin-top:6px}
 .result .label{font-size:10px;color:#d2c5e4;letter-spacing:.15em;font-weight:900;text-transform:uppercase}
-.result .title{font-size:15px;color:#eee7f5;margin-top:12px}.big{font-size:clamp(34px,4.5vw,49px);line-height:1.2;letter-spacing:-.05em;color:var(--y);font-weight:950;overflow-wrap:anywhere}
-.caption{font-size:11px;color:#cfc2e1;margin-top:8px}.rule{border:0;border-top:1px solid #ffffff25;margin:25px 0 20px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:14px;background:#ffffff10;border:1px solid #ffffff12;border-radius:12px}.stat span{display:block;color:#d2c5e4;font-size:9px;font-weight:800;margin-bottom:6px}.stat strong{font-size:17px;overflow-wrap:anywhere}
-.progress{margin-top:20px}.progresshead{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#ddd3e9;margin-bottom:8px}.track{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden}.fill{height:100%;width:0;background:var(--y);transition:width .3s}.note{font-size:10px;color:#d2c5e4;margin-top:9px}
-.how{padding:55px 5px 0}.center{text-align:center;max-width:650px;margin:0 auto 28px}.center h2{color:var(--p);font-size:clamp(25px,3vw,34px)}.center p{color:var(--muted);font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:white;border:1px solid #eee9f4;border-radius:15px;padding:22px}.num{display:grid;place-items:center;width:33px;height:33px;background:#f0eafa;color:#59348e;border-radius:9px;font-weight:950;margin-bottom:13px}.step h3{font-size:14px;color:var(--p);margin:0 0 6px}.step p{font-size:11px;color:var(--muted);margin:0}
+.result .title{font-size:15px;color:#eee7f5;margin-top:12px}
+.big{font-size:clamp(34px,4.5vw,49px);line-height:1.2;letter-spacing:-.05em;color:var(--y);font-weight:950;overflow-wrap:anywhere}
+.caption{font-size:11px;color:#cfc2e1;margin-top:8px}
+.rule{border:0;border-top:1px solid #ffffff25;margin:25px 0 20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:14px;background:#ffffff10;border:1px solid #ffffff12;border-radius:12px}
+.stat span{display:block;color:#d2c5e4;font-size:9px;font-weight:800;margin-bottom:6px}
+.stat strong{font-size:17px;overflow-wrap:anywhere}
+.progress{margin-top:20px}
+.progresshead{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#ddd3e9;margin-bottom:8px}
+.track{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden}
+.fill{height:100%;width:0;background:var(--y);transition:width .3s}
+.note{font-size:10px;color:#d2c5e4;margin-top:9px}
+.how{padding:55px 5px 0}
+.center{text-align:center;max-width:650px;margin:0 auto 28px}
+.center h2{color:var(--p);font-size:clamp(25px,3vw,34px)}
+.center p{color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{background:white;border:1px solid #eee9f4;border-radius:15px;padding:22px}
+.num{display:grid;place-items:center;width:33px;height:33px;background:#f0eafa;color:#59348e;border-radius:9px;font-weight:950;margin-bottom:13px}
+.step h3{font-size:14px;color:var(--p);margin:0 0 6px}
+.step p{font-size:11px;color:var(--muted);margin:0}
 .disclaimer{max-width:850px;margin:22px auto 0;padding:14px 17px;background:#fffdf4;border-left:3px solid var(--y);border-radius:0 9px 9px 0;color:#70664c;font-size:10px}
-footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-size:10px}footer strong{color:white;letter-spacing:.15em}
+footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-size:10px}
+footer strong{color:white;letter-spacing:.15em}
 @media(max-width:740px){.topnote{display:none}.hero{padding-top:55px;padding-bottom:90px}.panel{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.how{padding-top:43px}}
 @media(max-width:420px){.fields{grid-template-columns:1fr}.full{grid-column:auto}.stats{gap:9px}.stat{padding:11px}.stat strong{font-size:15px}}
+
+/* Calendário comercial e sazonalidade */
+.season{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 12px 35px #1a0a350d}
+.season-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.season-head p{font-size:13px;color:var(--muted);margin:7px 0 0;max-width:650px}
+.season-year{background:#f0eafa;color:#59348e;padding:8px 12px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:.08em}
+.season-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 17px}
+.season-controls label{font-size:12px}
+.season-controls select{border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fcfbfe;color:var(--ink);font:700 12px inherit;min-width:170px}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.event{border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;gap:13px;align-items:flex-start;background:#fff}
+.event-date{flex:0 0 58px;background:#f0eafa;color:#59348e;border-radius:10px;text-align:center;padding:10px 4px;font-size:11px;font-weight:950;line-height:1.25}
+.event h3{font-size:14px;color:var(--p);margin:0 0 5px}
+.event p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.event small{display:inline-block;margin-top:8px;color:#68459a;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.season-tip{margin-top:17px;padding:14px 16px;border-radius:11px;background:#fff9df;color:#70603a;font-size:11px}
+.season-note{font-size:10px;color:#8b8293;margin-top:12px}
+@media(max-width:650px){.events{grid-template-columns:1fr}.season-head{display:block}.season-year{display:inline-block;margin-top:12px}}
 </style>
 </head>
 <body>
@@ -58,6 +109,28 @@ footer{text-align:center;background:var(--p);color:#d2c5e4;padding:23px;font-siz
 <div class="progress"><div class="progresshead"><span>Progresso projetado da meta</span><strong id="progressText">42,6%</strong></div><div class="track"><div class="fill" id="fill"></div></div><div class="note" id="note">A projeção representa 42,6% da sua meta mensal.</div></div>
 </div>
 </section>
+
+<section class="season" id="sazonalidade">
+ <div class="season-head">
+  <div><div class="kicker">Planejamento comercial</div><h2>Calendário de sazonalidade</h2>
+  <p>Encontre datas comerciais e oportunidades para preparar campanhas, estoque e metas da sua loja.</p></div>
+  <div class="season-year">CALENDÁRIO 2027</div>
+ </div>
+ <div class="season-controls">
+  <label for="seasonMonth">Visualizar oportunidades de:</label>
+  <select id="seasonMonth" aria-label="Filtrar oportunidades por mês">
+   <option value="all">Todo o ano</option>
+   <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+   <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+   <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
+   <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+  </select>
+ </div>
+ <div class="events" id="seasonEvents" aria-live="polite"></div>
+ <div class="season-tip"><strong>Dica Mamba:</strong> planeje campanhas com 30 a 60 dias de antecedência. Considere o prazo de reposição, produção, preparação dos anúncios e logística antes de definir a data de início.</div>
+ <p class="season-note">Calendário de oportunidades comerciais sugeridas. Datas e campanhas promocionais dos marketplaces podem ser alteradas; confirme as condições no Seller Center antes de anunciar ofertas.</p>
+</section>
+
 <section class="how"><div class="center"><div class="kicker">Como funciona</div><h2>Uma conta simples. Uma visão mais clara.</h2><p>A calculadora transforma o faturamento acumulado em uma estimativa para o mês inteiro.</p></div>
 <div class="steps"><article class="step"><div class="num">01</div><h3>Informe o faturamento</h3><p>Digite quanto sua loja já vendeu no mês até a data da consulta.</p></article><article class="step"><div class="num">02</div><h3>Informe os dias</h3><p>Indique quantos dias já passaram e quantos dias tem o mês.</p></article><article class="step"><div class="num">03</div><h3>Veja sua projeção</h3><p>Confira a média diária, a estimativa de fechamento e a distância até sua meta.</p></article></div>
 <div class="disclaimer"><strong>Importante:</strong> esta é uma projeção linear, baseada na média diária do período informado. Ela considera que o ritmo de vendas permanecerá constante até o fim do mês; não é garantia de faturamento e não considera sazonalidade, campanhas, cancelamentos ou mudanças na operação.</div>
@@ -77,6 +150,42 @@ function calc(){
  el('note').textContent=!g?'Informe uma meta mensal para acompanhar seu progresso.':proj>=g?'Neste ritmo, sua projeção alcança ou supera a meta mensal.':'Neste ritmo, sua projeção representa '+pct.format(progress)+'% da meta mensal.';
  el('caption').textContent='Média de '+brl.format(avg)+' por dia × '+t+' dias.';
 }
+
+// Calendário sazonal: datas nacionais e oportunidades de planejamento para 2027.
+const seasonData = [
+ {m:0,d:"01 JAN",t:"Ano-Novo e verão",p:"Retomada do consumo, férias e produtos leves. Explore acessórios de uso diário, praia, viagem e reposição.",tag:"Verão · retomada"},
+ {m:0,d:"01.01",t:"Campanha 1.1",p:"Use a data dupla para testar ofertas de produtos com boa margem e estoque disponível.",tag:"Marketplace"},
+ {m:1,d:"02.02",t:"Campanha 2.2",p:"Ative kits, combos e ofertas pontuais. Compare conversão e ticket médio antes de ampliar descontos.",tag:"Marketplace"},
+ {m:1,d:"08–09 FEV",t:"Carnaval",p:"Acessórios de destaque, brilho, cores e itens para festas. Antecipe estoque e comunicação para o feriado.",tag:"Sazonalidade"},
+ {m:2,d:"03.03",t:"Campanha 3.3",p:"Dê visibilidade aos produtos validados e acompanhe conversão, ticket médio e margem de contribuição.",tag:"Marketplace"},
+ {m:2,d:"15 MAR",t:"Dia do Consumidor",p:"Oportunidade para campanhas promocionais, cupons, recuperação de carrinho e reativação de clientes.",tag:"Data comercial"},
+ {m:2,d:"28 MAR",t:"Páscoa",p:"Trabalhe kits, lembranças e produtos presenteáveis. Em 2027, a Páscoa cai em 28 de março.",tag:"Data comemorativa"},
+ {m:3,d:"ABR",t:"Outono e mudança de estação",p:"Revise o mix, os criativos e o estoque conforme o clima e o comportamento de compra da categoria.",tag:"Estação"},
+ {m:4,d:"09 MAI",t:"Dia das Mães",p:"Prepare kits para presente, embalagens e campanhas com antecedência para garantir prazo de entrega.",tag:"Data comemorativa"},
+ {m:5,d:"12 JUN",t:"Dia dos Namorados",p:"Explore presentes para casais, personalização, kits e comunicação de produtos presenteáveis.",tag:"Data comemorativa"},
+ {m:5,d:"JUN",t:"Festas Juninas",p:"Avalie produtos temáticos, decoração, moda e acessórios ligados às festas regionais.",tag:"Sazonalidade"},
+ {m:6,d:"JUL",t:"Férias de julho",p:"Destaque produtos de viagem, lazer, organização e itens de uso nas férias, conforme o segmento.",tag:"Férias"},
+ {m:7,d:"08 AGO",t:"Dia dos Pais",p:"Planeje kits presenteáveis, acessórios masculinos, eletrônicos e itens alinhados ao público da loja.",tag:"Data comemorativa"},
+ {m:8,d:"15 SET",t:"Dia do Cliente",p:"Trabalhe fidelização, recompra, cupons e ofertas para clientes recorrentes.",tag:"Relacionamento"},
+ {m:9,d:"12 OUT",t:"Dia das Crianças",p:"Oportunidade para brinquedos, presentes e produtos infantis, conforme o catálogo.",tag:"Data comemorativa"},
+ {m:9,d:"OUT",t:"Preparação para o fim de ano",p:"Comece a planejar estoque, anúncios, criativos, orçamento e capacidade de despacho para novembro e dezembro.",tag:"Preparação"},
+ {m:10,d:"11.11",t:"Campanha 11.11",p:"Prepare preço, estoque, anúncios e operação logística para uma das principais datas promocionais de marketplace.",tag:"Marketplace"},
+ {m:10,d:"26 NOV",t:"Black Friday",p:"Planeje ofertas sustentáveis, margem, estoque e capacidade operacional. A data de 2027 é 26 de novembro.",tag:"Grande campanha"},
+ {m:11,d:"DEZ",t:"Natal e festas",p:"Destaque kits para presente, decoração, moda festa e produtos com prazo de entrega compatível.",tag:"Data comemorativa"},
+ {m:11,d:"26 DEZ",t:"Pós-Natal e liquidação",p:"Trabalhe giro de estoque, saldos e campanhas de troca de coleção com atenção à margem.",tag:"Pós-venda"}
+];
+function renderSeason(){
+ const select=document.getElementById('seasonMonth');
+ const target=document.getElementById('seasonEvents');
+ if(!select||!target)return;
+ const value=select.value;
+ const items=seasonData.filter(item=>value==='all'||item.m===Number(value));
+ target.innerHTML=items.map(item=>`<article class="event"><div class="event-date">${item.d}</div><div><h3>${item.t}</h3><p>${item.p}</p><small>${item.tag}</small></div></article>`).join('');
+}
+document.getElementById('seasonMonth').addEventListener('change',renderSeason);
+renderSeason();
+
 el('calculate').addEventListener('click',calc);['revenue','elapsed','monthDays','goal'].forEach(id=>el(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc()}));calc();
 </script>
-</body></html>
+</body>
+</html>
